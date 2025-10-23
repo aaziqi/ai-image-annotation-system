@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图片上传与展示</title>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>图片标注系统</h1>
+  </header>
+
+  <section class="upload">
+    <input type="file" id="fileInput" multiple accept="image/*" />
+    <button id="uploadBtn">上传图片</button>
+    <span id="uploadStatus" class="status"></span>
+  </section>
+
+  <section class="gallery">
+    <h2>图片列表</h2>
+    <div id="imageList" class="grid"></div>
+  </section>
+
+  <script src="/assets/js/upload.js"></script>
+</body>
+</html>

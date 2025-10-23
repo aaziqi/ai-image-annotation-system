@@ -1,0 +1,34 @@
+# Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.env/
+SUPA/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
+
+# Large model weights (use Git LFS if needed)
+*.pt
+
+# Logs
+*.log
+
+# Node / Web
+node_modules/
+
+# Project-specific
+backend/static/uploads/

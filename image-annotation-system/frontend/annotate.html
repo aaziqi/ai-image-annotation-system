@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>标注页</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>标注工具</h1>
+  </header>
+  <div class="container">
+    <div id="toast" class="toast"></div>
+
+    <section class="annotate">
+    <div class="toolbar">
+      <label>标签：
+        <select id="labelSelect"></select>
+        <input id="newLabelInput" type="text" placeholder="新标签名称" style="padding:6px 8px; width: 140px;" />
+        <button id="addLabelBtn" class="btn" type="button"><svg class="icon"><use href="/assets/icons.svg#plus"/></svg>新增标签</button>
+      </label>
+
+      <div class="group">
+        <label>模型：
+          <select id="modelSelect">
+            <option value="yolov8s.pt">yolov8s.pt</option>
+            <option value="yolov8m.pt">yolov8m.pt</option>
+            <option value="yolov8n.pt">yolov8n.pt</option>
+          </select>
+        </label>
+        <label>置信度：
+          <input type="range" id="confRange" min="0.05" max="0.9" step="0.05" value="0.35" />
+          <span id="confValue">0.35</span>
+        </label>
+        <label>IOU：
+          <input type="range" id="iouRange" min="0.3" max="0.9" step="0.05" value="0.5" />
+          <span id="iouValue">0.50</span>
+        </label>
+        <button id="autoDetectBtn" class="btn"><svg class="icon"><use href="/assets/icons.svg#scan"/></svg>自动检测</button>
+      </div>
+
+      <button id="saveBtn" class="btn"><svg class="icon"><use href="/assets/icons.svg#save"/></svg>保存标注</button>
+      <button id="deleteBtn" class="btn" style="background: var(--danger)"><svg class="icon"><use href="/assets/icons.svg#trash"/></svg>删除选中</button>
+      <button id="panToggleBtn" class="btn" style="background: #3b82f6" type="button"><svg class="icon"><use href="/assets/icons.svg#pan"/></svg>拖拽/绘制切换</button>
+      <button id="polygonModeBtn" class="btn" style="background: #f97316" type="button"><svg class="icon"><use href="/assets/icons.svg#polygon"/></svg>多边形模式</button>
+      <button id="polygonFinishBtn" class="btn" style="background: #f59e0b" type="button"><svg class="icon"><use href="/assets/icons.svg#check"/></svg>完成多边形</button>
+      <button id="polygonUndoBtn" class="btn" style="background: #6b7280" type="button"><svg class="icon"><use href="/assets/icons.svg#undo"/></svg>撤销一点</button>
+      <button id="acceptBtn" class="btn" style="background: #22c55e" type="button"><svg class="icon"><use href="/assets/icons.svg#check"/></svg>接受AI框</button>
+      <button id="rejectBtn" class="btn" style="background: #ef4444" type="button"><svg class="icon"><use href="/assets/icons.svg#x"/></svg>拒绝AI框</button>
+      <a id="exportJson" class="btn" href="#"><svg class="icon"><use href="/assets/icons.svg#download"/></svg>导出JSON</a>
+      <span class="kbd-hint">快捷键：P 拖拽/D 绘制 · G 多边形 · S 保存 · Del 删除 · A 接受 · R 拒绝 · C 分类</span>
+    </div>
+
+    <div class="group" style="margin: 8px 0; display: flex; gap: 12px; align-items: center;">
+      <label>分类模型：
+        <select id="clsModelSelect">
+          <option value="yolov8m-cls.pt">yolov8m-cls.pt</option>
+          <option value="yolov8s-cls.pt">yolov8s-cls.pt</option>
+          <option value="yolov8n-cls.pt">yolov8n-cls.pt</option>
+        </select>
+      </label>
+      <button id="classifyBtn" class="btn" type="button" style="background: #8b5cf6"><svg class="icon"><use href="/assets/icons.svg#tag"/></svg>自动分类</button>
+      <span id="categoryInfo" class="badge info">当前类别：无</span>
+      <input id="categoryInput" type="text" placeholder="手动修正类别" style="padding: 6px 8px;" />
+      <button id="saveCategoryBtn" class="btn" style="background: #10b981"><svg class="icon"><use href="/assets/icons.svg#save"/></svg>保存分类</button>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="canvas" width="800" height="600"></canvas>
+    </div>
+  </section>
+  </div>
+
+  <script src="/assets/js/annotate.js"></script>
+  <script src="/assets/js/export.js"></script>
+</body>
+</html>
